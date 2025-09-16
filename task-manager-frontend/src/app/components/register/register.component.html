@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <h3 class="text-center">Register</h3>
+      <form (ngSubmit)="register()" #registerForm="ngForm">
+        <div class="mb-3">
+          <label>Username</label>
+          <input type="text" [(ngModel)]="user.username" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="user.email" name="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" [(ngModel)]="user.password" name="password" class="form-control" required />
+        </div>
+        <button class="btn btn-primary w-100" [disabled]="!registerForm.valid">Register</button>
+        <p class="text-center mt-3">
+          Already have an account?
+          <a routerLink="/login">Login here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
